@@ -1,209 +1,63 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI ULTIMATE MARKETPLACE - Discover products from trusted sellers worldwide.">
-  <title>AI ULTIMATE MARKETPLACE</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      background: #f6f8fc;
-      color: #172033;
-    }
-    header {
-      background: #101b35;
-      color: white;
-      padding: 20px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    .logo { font-size: 21px; font-weight: bold; }
-    .logo span { color: #42d6b2; }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 14px;
-    }
-    .hero {
-      padding: 75px 7%;
-      text-align: center;
-      color: white;
-      background: linear-gradient(130deg, #14264b, #245b83);
-    }
-    .hero h1 { font-size: clamp(30px, 6vw, 52px); margin-bottom: 18px; }
-    .hero p { font-size: 17px; line-height: 1.7; color: #dceafa; }
-    .search {
-      max-width: 600px;
-      margin: 28px auto 0;
-      display: flex;
-      background: white;
-      padding: 6px;
-      border-radius: 10px;
-    }
-    .search input {
-      flex: 1;
-      min-width: 0;
-      border: 0;
-      outline: 0;
-      padding: 13px;
-      font-size: 15px;
-    }
-    button {
-      border: 0;
-      background: #16b894;
-      color: white;
-      padding: 13px 20px;
-      border-radius: 7px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    main { max-width: 1150px; margin: auto; padding: 45px 20px; }
-    h2 { margin-bottom: 22px; font-size: 26px; }
-    .categories, .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 16px;
-      margin-bottom: 45px;
-    }
-    .category, .product {
-      background: white;
-      border-radius: 12px;
-      padding: 22px;
-      text-align: center;
-      box-shadow: 0 3px 15px #1720330c;
-    }
-    .category { font-weight: bold; }
-    .category div { font-size: 30px; margin-bottom: 10px; }
-    .product { text-align: left; }
-    .product .photo {
-      background: #eaf1fa;
-      border-radius: 9px;
-      min-height: 125px;
-      display: grid;
-      place-items: center;
-      font-size: 55px;
-      margin-bottom: 15px;
-    }
-    .product h3 { margin-bottom: 8px; font-size: 17px; }
-    .product p { color: #64748b; font-size: 13px; margin-bottom: 12px; }
-    .price { color: #087e69; font-weight: bold; margin-bottom: 14px; }
-    .product button { width: 100%; }
-    .seller {
-      background: #e3f7f1;
-      padding: 35px 20px;
-      text-align: center;
-      border-radius: 14px;
-      margin-bottom: 35px;
-    }
-    .seller p { margin: 12px 0 20px; color: #475569; }
-    footer {
-      background: #101b35;
-      color: #dceafa;
-      text-align: center;
-      padding: 28px 15px;
-      line-height: 2;
-    }
-    @media(max-width: 600px) {
-      header { justify-content: center; }
-      nav a { margin: 0 7px; }
-      .hero { padding: 55px 18px; }
-    }
-  </style>
-</head>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Ultimate Marketplace</title>
+<style>
+body{font-family:Arial;background:#f6f6f6;margin:0}
+header{background:#111;color:#fff;padding:20px;text-align:center}
+header a{color:#ffd700;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#222}
+.top select{padding:8px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:15px}
+.card{background:#fff;border-radius:12px;padding:10px;text-align:center}
+.card img{width:100%;border-radius:8px;height:140px;object-fit:cover}
+.price{color:#e91e63;font-weight:bold}
+.btn{background:#111;color:#fff;padding:8px 12px;border-radius:8px;display:block;text-decoration:none;margin-top:5px;border:none;width:100%;cursor:pointer}
+.search{padding:15px}.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd}
+.cat{display:flex;gap:8px;padding:0 15px;overflow:auto}
+.cat span{background:#fff;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.pay{background:#fff;padding:15px;margin:15px;border-radius:12px;text-align:center}
+.pay span{display:inline-block;background:#eee;padding:8px 12px;border-radius:20px;margin:3px}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center}
+.modal div{background:#fff;padding:20px;border-radius:15px;width:90%;max-width:350px;text-align:center}
+.modal button{width:100%;padding:12px;margin:5px 0;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+</style></head>
 <body>
-
-<header>
-  <div class="logo">AI ULTIMATE <span>MARKETPLACE</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#products">Products</a>
-    <a href="#seller">Become a seller</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <h1>Discover a World of Shopping</h1>
-  <p>One global marketplace. Thousands of sellers. Endless possibilities.</p>
-  <div class="search">
-    <input id="searchInput" type="search" placeholder="Search for products...">
-    <button onclick="searchProducts()">Search</button>
-  </div>
-</section>
-
-<main>
-  <section id="categories">
-    <h2>Explore Categories</h2>
-    <div class="categories">
-      <div class="category"><div>📱</div>Electronics</div>
-      <div class="category"><div>👕</div>Fashion</div>
-      <div class="category"><div>🏠</div>Home</div>
-      <div class="category"><div>💄</div>Beauty</div>
-      <div class="category"><div>⚽</div>Sports</div>
-    </div>
-  </section>
-
-  <section id="products">
-    <h2>Featured Products</h2>
-    <div class="products" id="productList">
-      <article class="product">
-        <div class="photo">🎧</div>
-        <h3>Wireless Headphones</h3>
-        <p>Electronics · Demo product</p>
-        <div class="price">Sample price</div>
-        <button onclick="showMessage()">View product</button>
-      </article>
-      <article class="product">
-        <div class="photo">⌚</div>
-        <h3>Smart Watch</h3>
-        <p>Electronics · Demo product</p>
-        <div class="price">Sample price</div>
-        <button onclick="showMessage()">View product</button>
-      </article>
-      <article class="product">
-        <div class="photo">🎒</div>
-        <h3>Travel Backpack</h3>
-        <p>Fashion · Demo product</p>
-        <div class="price">Sample price</div>
-        <button onclick="showMessage()">View product</button>
-      </article>
-    </div>
-  </section>
-
-  <section class="seller" id="seller">
-    <h2>Are you a business owner?</h2>
-    <p>Join our marketplace and introduce your products to customers worldwide.</p>
-    <button onclick="showMessage()">Become a seller</button>
-  </section>
-</main>
-
-<footer>
-  <strong>AI ULTIMATE MARKETPLACE</strong>
-  <p>Building opportunities for businesses around the world.</p>
-  <p>© 2026 AI ULTIMATE MARKETPLACE</p>
-</footer>
-
+<div class="top">
+<select id="lang" onchange="setLang(this.value)"><option value="ar">🇲🇦 العربية</option><option value="fr">🇫🇷 Français</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option></select>
+<a href="admin.html" style="color:#ffd700">👑 المالك</a>
+</div>
+<header><h1 id="title">سوق الذكاء الاصطناعي الأمثل</h1><p id="subtitle">اكتشف عالم التسوق الذكي</p></header>
+<div class="search"><input id="search" placeholder="قلب على منتج..." oninput="apply()"></div>
+<div class="cat"><span onclick="show('all')">الكل</span><span onclick="show('الكترونيات')">📱 إلكترونيات</span><span onclick="show('موضة')">👕 موضة</span><span onclick="show('بيت')">🏠 بيت</span><span onclick="show('جمال')">💄 جمال</span></div>
+<div class="grid" id="grid"></div>
+<div class="pay"><h3 id="payTitle">💳 طرق الدفع المتوفرة</h3><span>💵 الدفع عند التوصيل</span><span>💙 PayPal</span><span>💳 Visa / Mastercard</span><span>🏦 CMI</span><span>🏧 تحويل بنكي</span><span>📱 Cash Plus</span></div>
+<div class="modal" id="modal"><div><h3 id="mTitle">اختر طريقة الدفع</h3><p id="mProd"></p><button style="background:#25D366;color:#fff" onclick="pay('whatsapp')">💬 واتساب - الدفع عند التوصيل</button><button style="background:#0070BA;color:#fff" onclick="pay('paypal')">💙 PayPal</button><button style="background:#111;color:#fff" onclick="pay('card')">💳 بطاقة بنكية / CMI</button><button style="background:#eee" onclick="closeModal()">إلغاء</button></div></div>
 <script>
-  function showMessage() {
-    alert("Welcome! Seller registration and product purchasing will be activated in a later development stage.");
-  }
-
-  function searchProducts() {
-    const query = document.getElementById("searchInput").value.toLowerCase();
-    const products = document.querySelectorAll(".product");
-    products.forEach(product => {
-      product.style.display = product.innerText.toLowerCase().includes(query)
-        ? "block" : "none";
-    });
-  }
+let T={
+ar:{title:'سوق الذكاء الاصطناعي الأمثل',sub:'اكتشف عالم التسوق الذكي',search:'قلب على منتج...',pay:'💳 طرق الدفع المتوفرة',buy:'اطلب الآن',choose:'اختر طريقة الدفع'},
+fr:{title:'Marché IA Ultime',sub:'Découvrez le shopping intelligent',search:'Rechercher un produit...',pay:'💳 Méthodes de paiement',buy:'Commander',choose:'Choisir le paiement'},
+en:{title:'AI Ultimate Marketplace',sub:'Discover smart shopping',search:'Search product...',pay:'💳 Payment Methods',buy:'Order Now',choose:'Choose payment'},
+es:{title:'Mercado IA Definitivo',sub:'Descubre las compras inteligentes',search:'Buscar producto...',pay:'💳 Métodos de pago',buy:'Pedir ahora',choose:'Elegir pago'},
+de:{title:'KI Ultimativer Marktplatz',sub:'Entdecke intelligentes Einkaufen',search:'Produkt suchen...',pay:'💳 Zahlungsmethoden',buy:'Jetzt bestellen',choose:'Zahlung wählen'}
+};
+function setLang(l){document.getElementById('title').innerText=T[l].title;document.getElementById('subtitle').innerText=T[l].sub;document.getElementById('search').placeholder=T[l].search;document.getElementById('payTitle').innerText=T[l].pay;document.getElementById('mTitle').innerText=T[l].choose;document.documentElement.dir=(l=='ar'?'rtl':'ltr');apply();}
+let products = JSON.parse(localStorage.getItem('my_products')||'[]');
+let defaults = [
+{name:'سماعات بلوتوث ذكية',price:'199 درهم',cat:'الكترونيات',img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'},
+{name:'ساعة ذكية',price:'299 درهم',cat:'الكترونيات',img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'},
+{name:'تيشيرت عصري',price:'129 درهم',cat:'موضة',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400'},
+{name:'مصباح ليلي ذكي',price:'89 درهم',cat:'بيت',img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400'},
+{name:'سيروم فيتامين C',price:'149 درهم',cat:'جمال',img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400'},
+{name:'حقيبة ظهر',price:'179 درهم',cat:'موضة',img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400'},
+];
+let all=[...defaults,...products]; let current='all'; let selected='';
+function render(list){let l=document.getElementById('lang').value;document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.cat}</p><div class="price">${p.price}</div><button class="btn" onclick="openModal('${p.name}')">${T[l].buy}</button></div>`).join('')}
+function openModal(n){selected=n;document.getElementById('mProd').innerText=n;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function pay(m){if(m=='whatsapp'){window.open('https://wa.me/212600000000?text=بغيت نشري '+encodeURIComponent(selected)+' - الدفع: '+m)}else if(m=='paypal'){window.open('https://paypal.me/simochkaram')}else{alert('غادي تصيفط ليك رابط الدفع بالبطاقة / CMI في واتساب');window.open('https://wa.me/212600000000?text=بغيت نخلص بالبطاقة: '+encodeURIComponent(selected))}closeModal()}
+function show(c){current=c;apply()}
+function apply(){let q=document.getElementById('search').value;let f=all.filter(p=>(current=='all'||p.cat==current)&&(p.name.includes(q)));render(f)}
+render(all);
 </script>
-
-</body>
-</html>
+</body></html>
