@@ -1,28 +1,46 @@
+
 import os
 import hmac
 import hashlib
 import json
+
 from fastapi import FastAPI, Request, HTTPException
+from pydantic import BaseModel
 
 app = FastAPI(title="LatineDrop AI")
 
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
 
+
+class ChatRequest(BaseModel):
+    message: str
+
+
 @app.get("/")
 def home():
     return {
+        "project": "LATINEDROP",
         "name": "LatineDrop AI",
         "status": "running"
     }
+
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
 
+
+@app.post("/chat")
+def chat(request: ChatRequest):
+    return {
+        "reply": "مرحبا بك في LatineDrop AI",
+        "message": request.message
+    }
+
+
 @app.post("/webhook")
 async def webhook(request: Request):
     body = await request.body()
-
     signature = request.headers.get("X-Webhook-Signature", "")
 
     if not WEBHOOK_SECRET:
@@ -42,9 +60,7 @@ async def webhook(request: Request):
     except json.JSONDecodeError:
         raise HTTPException(400, "Invalid JSON")
 
-    event_type = event.get("event", "unknown")
-
     return {
         "received": True,
-        "event": event_type
+        "event": event.get("event", "unknown")
     }
