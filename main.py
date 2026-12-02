@@ -1,48 +1,50 @@
+import os
+import hmac
+import hashlib
+import json
+from fastapi import FastAPI, Request, HTTPException
 
+app = FastAPI(title="LatineDrop AI")
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
-from ai_engine import LatinDropAI
-from dotenv import load_dotenv
-
-load_dotenv()
-
-app = FastAPI(
-    title="LATINEDROP AI",
-    description="Official AI Assistant",
-    version="1.0.0"
-)
-
-class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=4000)
+WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
 
 @app.get("/")
 def home():
     return {
-        "project": "LATINEDROP",
-        "assistant": "LATINEDROP AI",
-        "status": "ready"
+        "name": "LatineDrop AI",
+        "status": "running"
     }
 
-@app.post("/chat")
-def chat(request: ChatRequest):
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+@app.post("/webhook")
+async def webhook(request: Request):
+    body = await request.body()
+
+    signature = request.headers.get("X-Webhook-Signature", "")
+
+    if not WEBHOOK_SECRET:
+        raise HTTPException(500, "Webhook secret not configured")
+
+    expected = hmac.new(
+        WEBHOOK_SECRET.encode(),
+        body,
+        hashlib.sha256
+    ).hexdigest()
+
+    if not hmac.compare_digest(expected, signature):
+        raise HTTPException(401, "Invalid signature")
+
     try:
-        assistant = LatinDropAI()
-        reply = assistant.ask(request.message)
+        event = json.loads(body)
+    except json.JSONDecodeError:
+        raise HTTPException(400, "Invalid JSON")
 
-        return {
-            "assistant": "LATINEDROP AI",
-            "reply": reply
-        }
+    event_type = event.get("event", "unknown")
 
-    except ValueError:
-        raise HTTPException(
-            status_code=503,
-            detail="AI API key is not configured"
-        )
-
-    except Exception:
-        raise HTTPException(
-            status_code=502,
-            detail="AI service temporarily unavailable"
-        )
+    return {
+        "received": True,
+        "event": event_type
+    }
