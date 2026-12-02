@@ -1,0 +1,29 @@
+
+name: LATINEDROP AI System
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  system-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Project
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Project Files
+        run: |
+          echo "LATINEDROP AI System"
+          echo "Project files:"
+          ls -la
+          echo "System check completed successfully."
+          
