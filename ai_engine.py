@@ -13,7 +13,7 @@ class LatinDropAI:
 
     def ask(self, message):
         response = self.client.responses.create(
-            model="gpt-6",
+            model="gpt-5.5",
             instructions=(
                 "أنت LATINEDROP AI، المساعد الذكي الرسمي "
                 "لمنصة LATINEDROP. أجب باللغة العربية، "
