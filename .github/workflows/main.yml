@@ -25,5 +25,14 @@ jobs:
           pip install -r requirements.txt
           pip install pytest httpx
 
+      - name: Diagnose application
+        run: |
+          pwd
+          ls -la
+          echo "===== MAIN.PY ====="
+          cat main.py
+          echo "===== IMPORT CHECK ====="
+          python -c "import main; print('FILE:', main.__file__); print('ROUTES:', [(r.path, r.methods) for r in main.app.routes])"
+
       - name: Run tests
         run: pytest -v
