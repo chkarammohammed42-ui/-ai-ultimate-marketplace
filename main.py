@@ -2,6 +2,8 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
+print("LATINEDROP MAIN FILE LOADED")
+
 app = FastAPI(
     title="LATINEDROP AI",
     version="1.0.0"
@@ -27,4 +29,12 @@ def chat(request: ChatRequest):
         "project": "LATINEDROP",
         "message": request.message,
         "status": "received"
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "project": "LATINEDROP"
     }
