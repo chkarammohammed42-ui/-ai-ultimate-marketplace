@@ -1,0 +1,21 @@
+
+{
+  "project_name": "LATINEDROP",
+  "assistant_name": "LATINEDROP AI",
+  "language": "ar",
+  "country": "Morocco",
+  "owner_role": "super_admin",
+  "currency": "MAD",
+  "status": "development",
+  "ai_agent": {
+    "enabled": true,
+    "customer_support": true,
+    "order_management": true,
+    "owner_assistance": true
+  },
+  "security": {
+    "require_owner_approval": true,
+    "protect_customer_data": true,
+    "require_payment_confirmation": true
+  }
+}
