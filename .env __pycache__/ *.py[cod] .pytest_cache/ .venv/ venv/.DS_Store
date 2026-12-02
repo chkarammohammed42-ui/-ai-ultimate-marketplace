@@ -1,0 +1,44 @@
+LATINEDROP AI - API Documentation
+
+Server
+
+Official LATINEDROP AI API.
+
+Home Endpoint
+
+GET /
+
+Returns the project status.
+
+Chat Endpoint
+
+POST /chat
+
+Accepts a JSON message.
+
+Example:
+
+{
+  "message": "مرحبا، أريد المساعدة"
+}
+
+Example response:
+
+{
+  "assistant": "LATINEDROP AI",
+  "reply": "مرحباً بك! كيف يمكنني مساعدتك؟"
+}
+
+Requirements
+
+- Python 3.10+
+- FastAPI
+- Uvicorn
+- OpenAI API
+- Python Dotenv
+
+Security
+
+- Keep API keys private.
+- Protect customer information.
+- Require confirmation for financial operations.
